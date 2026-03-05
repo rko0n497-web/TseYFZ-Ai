@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TseYFZ - المساعد المستقبلي</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #000000;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* 🌌 خلفية الفضاء المتحركة */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 50%, rgba(33, 150, 243, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 50%),
+                        repeating-linear-gradient(45deg, rgba(33, 150, 243, 0.02) 0px, rgba(33, 150, 243, 0.02) 2px, transparent 2px, transparent 6px);
+            animation: starField 20s linear infinite;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* ⭐ نجوم متحركة */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) ease-in-out infinite;
+            opacity: var(--opacity);
+            width: var(--size);
+            height: var(--size);
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: var(--opacity); transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        @keyframes starField {
+            0% { background-position: 0 0; }
+            100% { background-position: 100% 100%; }
+        }
+
+        /* الحاوية الرئيسية */
+        .futuristic-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* 📱 صندوق المحادثة المستقبلي */
+        .cyber-chat {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #2196F3, #00ffff, #2196F3) 1;
+            border-radius: 30px;
+            box-shadow: 0 0 30px rgba(33, 150, 243, 0.3),
+                        0 0 60px rgba(0, 255, 255, 0.2),
+                        inset 0 0 30px rgba(33, 150, 243, 0.1);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* خطوط ضوئية متحركة */
+        .cyber-chat::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(33, 150, 243, 0.1) 50%,
+                transparent 70%);
+            animation: lightSweep 8s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes lightSweep {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* رأس المستقبل */
+        .neon-header {
+            padding: 30px;
+            background: linear-gradient(90deg, 
+                rgba(0,0,0,0.9) 0%, 
+                rgba(33,150,243,0.1) 50%, 
+                rgba(0,0,0,0.9) 100%);
+            border-bottom: 1px solid rgba(33, 150, 243, 0.3);
+            position: relative;
+            text-align: center;
+        }
+
+        /* اسم TseYFZ بأزرق متحرك - النجمة ⭐ */
+        .glitch-title {
+            font-size: 4em;
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 rgba(33,150,243,0.75),
+                        -0.025em -0.05em 0 rgba(0,255,255,0.75),
+                        0.025em 0.05em 0 rgba(100,0,255,0.75);
+            animation: glitch 3s infinite;
+            display: inline-block;
+        }
+
+        .glitch-title span {
+            color: #2196F3;
+            animation: neonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 rgba(33,150,243,0.75), -0.025em -0.05em 0 rgba(0,255,255,0.75), 0.025em 0.05em 0 rgba(100,0,255,0.75); }
+            14% { text-shadow: 0.05em 0 0 rgba(33,150,243,0.75), -0.025em -0.05em 0 rgba(0,255,255,0.75), 0.025em 0.05em 0 rgba(100,0,255,0.75); }
+            15% { text-shadow: -0.05em -0.025em 0 rgba(33,150,243,0.75), 0.025em 0.025em 0 rgba(0,255,255,0.75), -0.05em -0.05em 0 rgba(100,0,255,0.75); }
+            49% { text-shadow: -0.05em -0.025em 0 rgba(33,150,243,0.75), 0.025em 0.025em 0 rgba(0,255,255,0.75), -0.05em -0.05em 0 rgba(100,0,255,0.75); }
+            50% { text-shadow: 0.025em 0.05em 0 rgba(33,150,243,0.75), 0.05em 0 0 rgba(0,255,255,0.75), 0 -0.05em 0 rgba(100,0,255,0.75); }
+            99% { text-shadow: 0.025em 0.05em 0 rgba(33,150,243,0.75), 0.05em 0 0 rgba(0,255,255,0.75), 0 -0.05em 0 rgba(100,0,255,0.75); }
+            100% { text-shadow: 0.05em 0 0 rgba(33,150,243,0.75), -0.025em -0.05em 0 rgba(0,255,255,0.75), 0.025em 0.05em 0 rgba(100,0,255,0.75); }
+        }
+
+        @keyframes neonPulse {
+            0%, 100% { opacity: 1; text-shadow: 0 0 10px #2196F3, 0 0 20px #2196F3, 0 0 40px #2196F3; }
+            50% { opacity: 0.8; text-shadow: 0 0 20px #2196F3, 0 0 40px #2196F3, 0 0 80px #2196F3; }
+        }
+
+        /* الإحصائيات المستقبلية */
+        .stats-panel {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid #2196F3;
+            border-radius: 15px;
+            padding: 15px 25px;
+            backdrop-filter: blur(5px);
+            animation: glow 2s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(33,150,243,0.3), transparent);
+            animation: scan 3s linear infinite;
+        }
+
+        @keyframes scan {
+            0% { transform: translateX(-100%) translateY(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) translateY(100%) rotate(45deg); }
+        }
+
+        .stat-value {
+            color: #2196F3;
+            font-size: 1.8em;
+            font-weight: bold;
+            text-shadow: 0 0 10px #2196F3;
+        }
+
+        .stat-label {
+            color: white;
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        /* منطقة المحادثة */
+        .messages-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        /* تنسيق الرسائل */
+        .message {
+            display: flex;
+            margin-bottom: 10px;
+            animation: messageAppear 0.5s ease-out;
+        }
+
+        @keyframes messageAppear {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message.assistant {
+            justify-content: flex-start;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 15px 25px;
+            border-radius: 20px;
+            position: relative;
+            word-wrap: break-word;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(33, 150, 243, 0.3);
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.2);
+        }
+
+        .user .message-content {
+            background: rgba(33, 150, 243, 0.2);
+            color: white;
+            border-bottom-left-radius: 5px;
+            border-left: 3px solid #2196F3;
+        }
+
+        .assistant .message-content {
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            border-bottom-right-radius: 5px;
+            border-right: 3px solid #00ffff;
+        }
+
+        /* رسالة التفكير المستقبلية */
+        .thinking .message-content {
+            background: rgba(33, 150, 243, 0.1);
+            border: 2px dashed #2196F3;
+            animation: thinkPulse 1.5s ease-in-out infinite;
+        }
+
+        .thinking .message-content::after {
+            content: '';
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            margin-right: 10px;
+            background: #2196F3;
+            border-radius: 50%;
+            animation: thinkDots 1.4s infinite;
+            box-shadow: 0 0 10px #2196F3;
+        }
+
+        @keyframes thinkPulse {
+            0%, 100% { border-color: #2196F3; }
+            50% { border-color: #00ffff; }
+        }
+
+        @keyframes thinkDots {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.5; }
+            20% { transform: translateY(-10px); opacity: 1; box-shadow: 0 0 20px #2196F3; }
+            40% { transform: translateY(0); opacity: 1; }
+        }
+
+        /* أدوات المستقبل */
+        .future-tools {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 10px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid #2196F3;
+        }
+
+        .tool-button {
+            background: rgba(33, 150, 243, 0.1);
+            border: 1px solid #2196F3;
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: all 0.3s;
+            font-size: 0.9em;
+        }
+
+        .tool-button:hover {
+            background: #2196F3;
+            transform: scale(1.05);
+            box-shadow: 0 0 30px #2196F3;
+        }
+
+        /* منطقة الإدخال المستقبلية */
+        .input-panel {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            border-top: 2px solid;
+            border-image: linear-gradient(90deg, transparent, #2196F3, #00ffff, #2196F3, transparent) 1;
+        }
+
+        .input-wrapper {
+            display: flex;
+            gap: 15px;
+            position: relative;
+        }
+
+        .futuristic-input {
+            flex: 1;
+            background: rgba(0, 0, 0, 0.5);
+            border: 2px solid;
+            border-image: linear-gradient(45deg, #2196F3, #00ffff) 1;
+            padding: 15px 25px;
+            color: white;
+            font-size: 1.1em;
+            border-radius: 15px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        .futuristic-input:focus {
+            box-shadow: 0 0 30px rgba(33, 150, 243, 0.5);
+            transform: scale(1.02);
+        }
+
+        .futuristic-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        .cyber-button {
+            background: transparent;
+            border: 2px solid #2196F3;
+            color: #2196F3;
+            padding: 0 30px;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(33, 150, 243, 0.4), transparent);
+            transition: 0.5s;
+        }
+
+        .cyber-button:hover {
+            background: #2196F3;
+            color: black;
+            box-shadow: 0 0 30px #2196F3;
+            transform: scale(1.05);
+        }
+
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+
+        .cyber-button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            animation: buttonPulse 1.5s infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { border-color: #2196F3; }
+            50% { border-color: #00ffff; }
+        }
+
+        /* لوحة المعلومات */
+        .info-panel {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 30px;
+            background: rgba(0, 0, 0, 0.5);
+            border-bottom: 1px solid #2196F3;
+            color: white;
+            font-size: 0.9em;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            background: #00ff00;
+            border-radius: 50%;
+            animation: statusPulse 2s infinite;
+        }
+
+        @keyframes statusPulse {
+            0%, 100% { box-shadow: 0 0 10px #00ff00; }
+            50% { box-shadow: 0 0 20px #00ff00; }
+        }
+
+        /* شريط التمرير المستقبلي */
+        .messages-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .messages-area::-webkit-scrollbar-track {
+            background: rgba(33, 150, 243, 0.1);
+        }
+
+        .messages-area::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #2196F3, #00ffff);
+            border-radius: 4px;
+        }
+
+        /* صوت المستقبل (تأثيرات إضافية) */
+        .quantum-effect {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(circle at var(--x) var(--y), rgba(33,150,243,0.1) 0%, transparent 50%);
+            z-index: 9999;
+            opacity: 0.5;
+        }
+
+        /* للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            .glitch-title {
+                font-size: 2.5em;
+            }
+            
+            .stats-panel {
+                gap: 10px;
+            }
+            
+            .stat-item {
+                padding: 10px 15px;
+            }
+            
+            .stat-value {
+                font-size: 1.2em;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+            
+            .tool-button {
+                font-size: 0.8em;
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="futuristic-container">
+        <div class="cyber-chat">
+            <!-- رأس المستقبل -->
+            <div class="neon-header">
+                <h1 class="glitch-title">
+                    <span>TseYFZ</span>
+                </h1>
+                
+                <!-- إحصائيات مستقبلية -->
+                <div class="stats-panel">
+                    <div class="stat-item">
+                        <div class="stat-value" id="message-count">0</div>
+                        <div class="stat-label">رسالة</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="response-time">0.0</div>
+                        <div class="stat-label">ثانية</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2026</div>
+                        <div class="stat-label">المستقبل</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- لوحة المعلومات -->
+            <div class="info-panel">
+                <div class="info-item">
+                    <span class="status-dot"></span>
+                    <span>النظام: متصل</span>
+                </div>
+                <div class="info-item">
+                    <span>⚡</span>
+                    <span>الذكاء: TseYFZ V2.0</span>
+                </div>
+                <div class="info-item">
+                    <span>🌐</span>
+                    <span>المستقبل: 2026</span>
+                </div>
+            </div>
+
+            <!-- منطقة المحادثة -->
+            <div class="messages-area" id="messages-area"></div>
+
+            <!-- أدوات المستقبل -->
+            <div class="future-tools">
+                <button class="tool-button" onclick="insertPrompt('اكتب قصة قصيرة عن المستقبل')">
+                    📝 قصة مستقبلية
+                </button>
+                <button class="tool-button" onclick="insertPrompt('حل مشكلة برمجية')">
+                    💻 برمجة
+                </button>
+                <button class="tool-button" onclick="insertPrompt('ترجمة النص التالي')">
+                    🌐 ترجمة
+                </button>
+                <button class="tool-button" onclick="insertPrompt('اكتب كود HTML لصفحة')">
+                    🚀 كود
+                </button>
+                <button class="tool-button" onclick="insertPrompt('شرح مفهوم')">
+                    📚 شرح
+                </button>
+                <button class="tool-button" onclick="clearChat()">
+                    🗑️ مسح
+                </button>
+            </div>
+
+            <!-- منطقة الإدخال -->
+            <div class="input-panel">
+                <div class="input-wrapper">
+                    <input type="text" 
+                           class="futuristic-input" 
+                           id="user-input" 
+                           placeholder="اكتب رسالتك للمستقبل..."
+                           autocomplete="off">
+                    <button class="cyber-button" id="send-button" onclick="sendMessage()">
+                        إرسال
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- تأثير كمي -->
+    <div class="quantum-effect" id="quantum-effect"></div>
+
+    <script>
+        // ⚡ تكوين API
+        const API_KEY = 'sk-xxxxxx'; // ضع مفتاحك هنا
+        const API_URL = 'https://api.deepseek.com/v1/chat/completions';
+        const ASSISTANT_NAME = 'TseYFZ';
+
+        // 📊 المتغيرات
+        let messages = [
+            { role: 'system', content: 'أنت TseYFZ، مساعد ذكي من المستقبل. أجب بالعربية الفصحى بأسلوب مستقبلي مبهر.' }
+        ];
+        
+        let messageCount = 0;
+        let startTime = Date.now();
+
+        // عناصر الصفحة
+        const messagesArea = document.getElementById('messages-area');
+        const userInput = document.getElementById('user-input');
+        const sendButton = document.getElementById('send-button');
+        const messageCountElement = document.getElementById('message-count');
+        const responseTimeElement = document.getElementById('response-time');
+
+        // ✨ إنشاء النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                const size = Math.random() * 3 + 1;
+                star.style.setProperty('--size', size + 'px');
+                star.style.setProperty('--opacity', Math.random() * 0.7 + 0.3);
+                star.style.setProperty('--duration', (Math.random() * 3 + 2) + 's');
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // 🖱️ تأثير الماوس
+        document.addEventListener('mousemove', (e) => {
+            const effect = document.getElementById('quantum-effect');
+            effect.style.setProperty('--x', e.clientX + 'px');
+            effect.style.setProperty('--y', e.clientY + 'px');
+        });
+
+        // 📝 إضافة رسالة
+        function addMessage(content, sender, isThinking = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            if (isThinking) {
+                messageDiv.classList.add('thinking');
+            }
+            
+            const time = new Date().toLocaleTimeString('ar-SA', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit'
+            });
+            
+            messageDiv.innerHTML = `
+                <div class="message-content">
+                    ${content}
+                    <div style="font-size: 10px; margin-top: 5px; opacity: 0.5;">
+                        ${sender === 'user' ? 'أنت' : ASSISTANT_NAME} • ${time}
+                    </div>
+                </div>
+            `;
+            
+            messagesArea.appendChild(messageDiv);
+            messagesArea.scrollTop = messagesArea.scrollHeight;
+            
+            return messageDiv;
+        }
+
+        // 🤔 إرسال رسالة
+        async function sendMessage() {
+            const message = userInput.value.trim();
+            if (!message) return;
+
+            // عرض رسالة المستخدم
+            addMessage(message, 'user');
+            messageCount++;
+            messageCountElement.textContent = messageCount;
+            
+            // رسالة التفكير
+            const thinkingMessage = addMessage('⚡ قاعد افكر في المستقبل...', 'assistant', true);
+            
+            setLoading(true);
+            userInput.value = '';
+
+            try {
+                messages.push({ role: 'user', content: message });
+
+                const startTime = Date.now();
+                
+                const response = await fetch(API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Bearer ${API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        model: 'deepseek-chat',
+                        messages: messages,
+                        temperature: 0.8,
+                        max_tokens: 2000
+                    })
+                });
+
+                const endTime = Date.now();
+                const responseTime = ((endTime - startTime) / 1000).toFixed(1);
+                responseTimeElement.textContent = responseTime;
+
+                if (!response.ok) throw new Error(`خطأ ${response.status}`);
+
+                const data = await response.json();
+                const aiResponse = data.choices[0].message.content;
+                
+                thinkingMessage.remove();
+                addMessage(aiResponse, 'assistant');
+                
+                messages.push({ role: 'assistant', content: aiResponse });
+
+            } catch (error) {
+                thinkingMessage.remove();
+                addMessage(`⚠️ خطأ: ${error.message}`, 'assistant');
+            } finally {
+                setLoading(false);
+            }
+        }
+
+        // 🔧 إدراج نص سريع
+        function insertPrompt(text) {
+            userInput.value = text;
+            userInput.focus();
+        }
+
+        // 🧹 مسح المحادثة
+        function clearChat() {
+            if (confirm('هل تريد مسح المحادثة المستقبلية؟')) {
+                messagesArea.innerHTML = '';
+                messages = [
+                    { role: 'system', content: 'أنت TseYFZ، مساعد ذكي من المستقبل. أجب بالعربية الفصحى بأسلوب مستقبلي مبهر.' }
+                ];
+                addMessage(`👋 مرحباً في المستقبل! أنا ${ASSISTANT_NAME}، مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟`, 'assistant');
+                messageCount = 0;
+                messageCountElement.textContent = '0';
+            }
+        }
+
+        // ⏳ حالة التحميل
+        function setLoading(isLoading) {
+            sendButton.disabled = isLoading;
+            userInput.disabled = isLoading;
+        }
+
+        // إرسال بالإنتر
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        // بداية المستقبل
+        window.onload = () => {
+            createStars();
+            addMessage(`👋 مرحباً في المستقبل! أنا ${ASSISTANT_NAME}، مساعدك الذكي. كيف يمكنني مساعدتك اليوم؟`, 'assistant');
+            userInput.focus();
+        };
+    </script>
+</body>
+</html>
